@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Home Tab",
+  "version": "3.2.0",
+  "description": "A data-rich, private new tab page: tech news ticker, weather, system stats, homelab server status, Brave Search, quick links and custom backgrounds.",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "permissions": ["storage", "unlimitedStorage", "favicon", "system.cpu", "system.memory"],
+  "host_permissions": [
+    "https://hacker-news.firebaseio.com/*",
+    "https://feeds.arstechnica.com/*",
+    "https://www.theverge.com/*",
+    "https://www.bleepingcomputer.com/*",
+    "https://feeds.feedburner.com/*",
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
+  ],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "icons": { "128": "icon.png" }
+}

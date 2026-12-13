@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="aurora">
+  <!-- Background layers -->
+  <div id="bgTheme" class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div id="bgCustom" class="bg-custom"></div>
+  <div id="bgDim" class="bg-dim"></div>
+
+  <!-- News ticker -->
+  <div id="ticker" class="ticker">
+    <span class="ticker-label"><i class="live"></i>TECH</span>
+    <div class="ticker-viewport"><div id="tickerTrack" class="ticker-track"><span class="ticker-item muted">Loading headlines…</span></div></div>
+  </div>
+
+  <main>
+    <p id="greeting" class="greeting" title="Click for another">Hello</p>
+    <h1 id="clock" class="clock">--:--</h1>
+    <p id="date" class="date"></p>
+
+    <form id="search" class="search" action="https://search.brave.com/search" method="get">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input name="q" type="text" placeholder="Search Brave" autocomplete="off" autofocus>
+    </form>
+
+    <section id="links" class="links"></section>
+
+    <section id="widgets" class="widgets">
+      <div class="card" id="weatherCard">
+        <p class="card-title">Weather <span id="wxPlace" class="sub"></span></p>
+        <div class="wx-main"><span id="wxIcon" class="wx-icon">·</span><span id="wxTemp" class="big">--°</span></div>
+        <p id="wxDesc" class="muted">Loading…</p>
+        <div class="stats">
+          <span>H/L <b id="wxHL">--</b></span>
+          <span>Wind <b id="wxWind">--</b></span>
+          <span>Humidity <b id="wxHum">--</b></span>
+        </div>
+      </div>
+
+      <div class="card" id="sysCard">
+        <p class="card-title">System</p>
+        <div class="meter"><span>CPU</span><div class="bar"><i id="cpuBar"></i></div><b id="cpuVal">--</b></div>
+        <div class="meter"><span>RAM</span><div class="bar"><i id="ramBar"></i></div><b id="ramVal">--</b></div>
+        <div class="meter"><span>Battery</span><div class="bar"><i id="batBar"></i></div><b id="batVal">--</b></div>
+        <p id="sysInfo" class="muted small"></p>
+      </div>
+
+      <div class="card" id="dayCard">
+        <p class="card-title">Today</p>
+        <div class="day-ring">
+          <svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9"/><circle id="dayArc" class="arc" cx="18" cy="18" r="15.9"/></svg>
+          <span id="dayPct">--%</span>
+        </div>
+        <p class="muted small" id="dayInfo"></p>
+        <p class="muted small" id="netInfo"></p>
+      </div>
+    </section>
+
+    <section id="serversWrap" class="servers-wrap">
+      <div class="card">
+        <p class="card-title">Servers <span id="srvSummary" class="sub"></span></p>
+        <div id="servers" class="servers"></div>
+      </div>
+    </section>
+  </main>
+
+  <button id="settingsBtn" class="settings-btn" title="Settings" aria-label="Settings">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+
+  <aside id="panel" class="panel" hidden>
+    <h2>Settings</h2>
+
+    <label>Your name<input id="nameInput" type="text" maxlength="30"></label>
+    <label class="row"><input id="h24Input" type="checkbox"> 24-hour clock</label>
+    <label class="row"><input id="funInput" type="checkbox"> Random funny greetings</label>
+
+    <h3>Background</h3>
+    <div class="seg" id="bgMode">
+      <button data-mode="theme">Theme</button>
+      <button data-mode="color">Color</button>
+      <button data-mode="url">Image link</button>
+      <button data-mode="upload">Upload</button>
+    </div>
+    <div class="bg-opt" data-for="theme"><div id="themes" class="themes"></div></div>
+    <div class="bg-opt" data-for="color"><input id="bgColor" type="color" value="#1a1a2e"></div>
+    <div class="bg-opt" data-for="url">
+      <form id="bgUrlForm" class="add2"><input id="bgUrl" type="text" placeholder="https://…/image.jpg or .gif / .mp4"><button>Set</button></form>
+    </div>
+    <div class="bg-opt" data-for="upload">
+      <label class="file-btn">Choose image, GIF or video<input id="bgFile" type="file" accept="image/*,video/*" hidden></label>
+      <p id="bgFileName" class="hint"></p>
+    </div>
+    <label>Dim <input id="bgDimInput" type="range" min="0" max="85" value="25"></label>
+    <label>Blur <input id="bgBlurInput" type="range" min="0" max="30" value="0"></label>
+
+    <h3>News sources</h3>
+    <div id="sources" class="checks"></div>
+    <label class="row"><input id="tickerOn" type="checkbox"> Show news ticker</label>
+
+    <h3>Weather</h3>
+    <form id="cityForm" class="add2"><input id="cityInput" type="text" placeholder="City"><button>Set</button></form>
+    <label class="row"><input id="celsiusInput" type="checkbox"> Use °C</label>
+    <label class="row"><input id="widgetsOn" type="checkbox"> Show widgets</label>
+
+    <h3>Servers</h3>
+    <form id="addServer" class="add">
+      <input id="srvName" type="text" placeholder="Name" required>
+      <input id="srvUrl" type="text" placeholder="192.168.1.20:8006" required>
+      <button type="submit">Add</button>
+    </form>
+    <p id="srvHint" class="hint">Checked every minute. Right-click a server to remove it.</p>
+    <label class="row"><input id="serversOn" type="checkbox"> Show server status</label>
+
+    <h3>Quick links</h3>
+    <form id="addLink" class="add">
+      <input id="linkName" type="text" placeholder="Name" required>
+      <input id="linkUrl" type="text" placeholder="example.com" required>
+      <button type="submit">Add</button>
+    </form>
+    <p class="hint">Right-click a tile to remove it.</p>
+
+    <button id="closePanel" class="close">Done</button>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
